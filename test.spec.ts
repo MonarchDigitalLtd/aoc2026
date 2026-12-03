@@ -50,35 +50,29 @@ function getData(day: number): Data {
 }
 
 describe('Run daily solutions', () => {
-    test('Part 1 Example', () => {
-        const answers = getAnswers(1);
-        const data = getData(1);
+    const days = [1];
 
+    function runTests(day: number) {
+        const answers = getAnswers(day);
+        const data = getData(day);
         const solution = new Day1Solution();
-        expect(solution.calculatePart1(data.example)).toEqual(answers.part1Example)
-    });
 
-    test('Part 1', () => {
-        const answers = getAnswers(1);
-        const data = getData(1);
+        test('Part 1 Example', () => {
+            expect(solution.calculatePart1(data.example)).toEqual(answers.part1Example)
+        });
 
-        const solution = new Day1Solution();
-        expect(solution.calculatePart1(data.real)).toEqual(answers.part1);
-    });
+        test('Part 1', () => {
+            expect(solution.calculatePart1(data.real)).toEqual(answers.part1);
+        });
 
-    test('Part 2 Example', () => {
-        const answers = getAnswers(1);
-        const data = getData(1);
+        test('Part 2 Example', () => {
+            expect(solution.calculatePart2(data.example)).toEqual(answers.part2Example)
+        });
 
-        const solution = new Day1Solution();
-        expect(solution.calculatePart2(data.example)).toEqual(answers.part2Example)
-    });
+        test('Part 2', () => {
+            expect(solution.calculatePart2(data.real)).toEqual(answers.part2);
+        });
+    }
 
-    test('Part 2', () => {
-        const answers = getAnswers(1);
-        const data = getData(1);
-
-        const solution = new Day1Solution();
-        expect(solution.calculatePart2(data.real)).toEqual(answers.part2);
-    });
+    days.forEach(day => runTests(day));
 });
