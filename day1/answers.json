@@ -1,6 +1,6 @@
 {
-  "part1Example": 186276,
-  "part2Example": 193050,
-  "part1": 273992372,
-  "part2": 100606968
+  "part1Examples": ["186276"],
+  "part2Examples": ["193050"],
+  "part1": "273992372",
+  "part2": "100606968"
 }

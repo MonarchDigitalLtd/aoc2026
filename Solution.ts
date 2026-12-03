@@ -1,5 +1,6 @@
 
 export interface Solution {
-    calculatePart1(parsedData: BigInt[]): BigInt;
-    calculatePart2(parsedData: BigInt[]): BigInt;
+    day: number;
+    calculatePart1(rawData: string): BigInt;
+    calculatePart2(rawData: string): BigInt;
 }

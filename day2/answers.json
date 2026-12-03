@@ -1,6 +1,16 @@
 {
-  "part1Example": -1,
-  "part2Example": -1,
-  "part1": -1,
-  "part2": -1
+  "part1Examples": [
+    "16",
+    "11",
+    "30",
+    "35"
+  ],
+  "part2Examples": [
+    "32",
+    "33",
+    "55",
+    "103"
+  ],
+  "part1": "3697",
+  "part2": "-1"
 }

@@ -1,17 +1,23 @@
 import {Solution} from "../Solution";
 
 export class Day1Solution implements Solution {
-    calculatePart1(parsedData: BigInt[]): BigInt {
-        return this.processData(parsedData)
+    day = 1;
+
+    calculatePart1(rawData: string): BigInt {
+        return this.processData(this.parseData(rawData))
             .slice(0, 3)
             .reduce((sum, num) => BigInt(sum.toString()) * BigInt(num.toString()), BigInt(1));
     }
 
-    calculatePart2(parsedData: BigInt[]): BigInt {
-        const normalized = this.processData(parsedData);
+    calculatePart2(rawData: string): BigInt {
+        const normalized = this.processData(this.parseData(rawData));
         return normalized
             .slice(Math.max(normalized.length - 3, 1))
             .reduce((sum, num) => BigInt(sum.toString()) * BigInt(num.toString()), BigInt(1));
+    }
+
+    parseData(rawData: string): BigInt[] {
+        return rawData.split("\n").map((rawNum: string) => BigInt(rawNum));
     }
 
     private processData(parsedData: BigInt[]): BigInt[] {
@@ -24,7 +30,6 @@ export class Day1Solution implements Solution {
         }
 
         return Object.keys(nums)
-            .sort((a, b) => Number(nums[b] - nums[a]))
-            .map(num => parseInt(num))
+            .sort((a, b) => Number(nums[b] - nums[a]));
     }
 }

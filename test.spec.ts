@@ -2,77 +2,77 @@
 import {describe, expect, test} from '@jest/globals';
 import * as fs from 'fs';
 import {Day1Solution} from "./day1/Day1Solution";
+import {Day2Solution} from "./day2/Day2Solution";
+import {Solution} from "./Solution";
 
 type RawAnswers = {
-    "part1Example": number,
-    "part2Example": number,
+    "part1Examples": number[],
+    "part2Examples": number[],
     "part1": number,
     "part2": number,
 };
 
 type Answers = {
-    "part1Example": BigInt,
-    "part2Example": BigInt,
+    "part1Examples": BigInt[],
+    "part2Examples": BigInt[],
     "part1": BigInt,
     "part2": BigInt,
 };
 
 type RawData = {
-    "example": string,
+    "part1Examples": string[],
+    "part2Examples": string[],
     "real": string
-};
-
-type Data = {
-    "example": BigInt[],
-    "real": BigInt[],
 };
 
 function getAnswers(day: number): Answers {
     const rawAnswers: RawAnswers = JSON.parse(fs.readFileSync(`./day${day}/answers.json`, 'utf8'));
     return {
-        "part1Example": BigInt(rawAnswers.part1Example),
-        "part2Example": BigInt(rawAnswers.part2Example),
+        "part1Examples": rawAnswers.part1Examples.map(answer => BigInt(answer)),
+        "part2Examples": rawAnswers.part2Examples.map(answer => BigInt(answer)),
         "part1": BigInt(rawAnswers.part1),
         "part2": BigInt(rawAnswers.part2),
     };
 }
 
-function getData(day: number): Data {
-    function parseData(data: string): BigInt[] {
-        return data.split("\n").map((rawNum: string) => BigInt(rawNum));
-    }
-
-    const rawData: RawData = JSON.parse(fs.readFileSync(`./day${day}/data.json`, 'utf8'));
-    return {
-        "example": parseData(rawData.example),
-        "real": parseData(rawData.real),
-    };
+function getData(day: number): RawData {
+    return  JSON.parse(fs.readFileSync(`./day${day}/data.json`, 'utf8'));
 }
 
 describe('Run daily solutions', () => {
-    const days = [1];
+    const solutions = [
+        new Day1Solution(),
+        new Day2Solution(),
+    ];
 
-    function runTests(day: number) {
-        const answers = getAnswers(day);
-        const data = getData(day);
-        const solution = new Day1Solution();
+    function runTests(solution: Solution) {
+        const answers = getAnswers(solution.day);
+        const data = getData(solution.day);
 
-        test('Part 1 Example', () => {
-            expect(solution.calculatePart1(data.example)).toEqual(answers.part1Example)
+        describe(`Day ${solution.day} Part 1 Examples`, () => {
+            data.part1Examples.forEach((exampleData, index) => {
+                test(`Example ${index + 1}`, () => {
+                    expect(solution.calculatePart1(exampleData)).toEqual(answers.part1Examples[index]);
+                });
+            });
         });
 
-        test('Part 1', () => {
+        test(`Day ${solution.day} Part 1`, () => {
             expect(solution.calculatePart1(data.real)).toEqual(answers.part1);
         });
 
-        test('Part 2 Example', () => {
-            expect(solution.calculatePart2(data.example)).toEqual(answers.part2Example)
+        describe(`Day ${solution.day} Part 2 Examples`, () => {
+            data.part2Examples.forEach((exampleData, index) => {
+                test(`Example ${index + 1}`, () => {
+                    expect(solution.calculatePart2(exampleData)).toEqual(answers.part2Examples[index]);
+                });
+            });
         });
 
-        test('Part 2', () => {
+        test(`Day ${solution.day} Part 2`, () => {
             expect(solution.calculatePart2(data.real)).toEqual(answers.part2);
         });
     }
 
-    days.forEach(day => runTests(day));
+    solutions.forEach(solution => runTests(solution));
 });
