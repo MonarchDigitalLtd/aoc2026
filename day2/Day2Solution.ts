@@ -10,9 +10,7 @@ export class Day2Solution implements Solution {
 
     calculatePart2(rawData: string): BigInt {
         const waypoints: Waypoint[] = rawData.split("").filter(waypoint => isWaypoint(waypoint));
-
-        console.log(new StepCounter().maximiseJourneyTime(waypoints));
-        return BigInt(-1);
+        return new StepCounter().maximiseJourneyTime(waypoints);
     }
 }
 
@@ -121,10 +119,7 @@ class StepCounter {
 
         const differentWaypointSteps = this.calculateStepsForDifferentWaypoints(presentWaypoints);
 
-
-        console.log(waypoints);
-
-        return "";
+        return sameWaypointSteps + differentWaypointSteps;
     }
 
     private calculateStepsForBlockOfSingleWaypoint(count: BigInt): BigInt {
@@ -134,10 +129,10 @@ class StepCounter {
     }
 
     private calculateStepsForDifferentWaypoints(waypoints: Waypoint[]): BigInt {
-        let currentWaypoint = waypoints.shift();
+        let currentWaypoint = "r";
 
         let total = 0;
-        while (currentWaypoint != undefined && waypoints.length > 0) {
+        while (waypoints.length > 0) {
             const furthestAway = this.calculateFurthestAway(currentWaypoint, waypoints);
             total += furthestAway.distance;
             currentWaypoint = furthestAway.waypoint;
@@ -146,7 +141,7 @@ class StepCounter {
 
 
         console.log(currentWaypoint);
-        return BigInt(-1);
+        return BigInt(total);
     }
 
     private calculateFurthestAway(startWaypoint: Waypoint, waypoints: Waypoint[]): { "waypoint": Waypoint, "distance": number, } {
